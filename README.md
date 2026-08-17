@@ -28,7 +28,7 @@
 
 ## 资源流水线
 
-原图 `assert/ca831da71b4b38.png` 是 1536×1536 的三帧横向拼图
+原图 `assets/ca831da71b4b38.png` 是 1536×1536 的三帧横向拼图
 （每帧 512×512：等待 / 变身 / 奔跑），深海军蓝背景，右下角有水印。
 
 1. `scripts/process-sprite.mjs` — 解码 PNG → 从四边洪水填充抠掉背景
@@ -41,7 +41,6 @@
 3. `scripts/build-client.mjs` — esbuild 打包客户端（externals: react /
    react/jsx-runtime / @deepseek-ai/*），包装成 DSH 模块加载器格式 →
    `lib/client.js`（`window.__ModuleLoader__.load({ id, factory })`）
-
 ## 开发
 
 ```bash
