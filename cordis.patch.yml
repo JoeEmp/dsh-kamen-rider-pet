@@ -1,0 +1,13 @@
+# dsh-plugin-desktop-pet — DSH Web 桌宠插件
+#
+# 纯客户端插件：host 半区是空 apply；浏览器 bundle 由 dsh-client-modules
+# 的 node 半区按 exports["./client"] 哈希后以
+#   /plugins/dsh-plugin-desktop-pet/client.js
+# 提供。页面加载后，浏览器半区把桌宠注册进 shell.overlay（root 列表槽位，
+# AppFrame 的浮层，z-index 20、默认点击穿透）。
+#
+# 行为：模型开始输出（当前会话 running=true）时，
+#   等待 → 变身（2 秒）→ 保持奔跑；输出结束回到等待。
+- insert:
+    - id: desktop-pet
+      name: dsh-plugin-desktop-pet

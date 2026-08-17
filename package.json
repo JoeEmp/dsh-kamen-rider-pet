@@ -1,0 +1,48 @@
+{
+  "name": "dsh-plugin-desktop-pet",
+  "version": "0.1.0",
+  "description": "DSH Web 桌宠插件：模型开始输出时，桌宠从「等待」→「变身」(持续 2 秒) → 并保持「奔跑」，输出结束回到「等待」。纯客户端插件：host 半区为空 apply，浏览器 bundle 经 exports[\"./client\"] 提供。",
+  "type": "module",
+  "main": "lib/index.js",
+  "exports": {
+    ".": "./lib/index.js",
+    "./client": "./lib/client.js",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "lib",
+    "assets",
+    "cordis.patch.yml",
+    "README.md"
+  ],
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "inject": [
+        "@deepseek-ai/dsh-client-runtime"
+      ],
+      "platform": "web"
+    }
+  },
+  "peerDependencies": {
+    "react": "^18.2.0"
+  },
+  "devDependencies": {
+    "@types/react": "^18.3.31",
+    "esbuild": "^0.28.2",
+    "react": "^18.2.0",
+    "react-dom": "^18.2.0",
+    "react-test-renderer": "^18.2.0"
+  },
+  "scripts": {
+    "frames": "node scripts/embed-frames.mjs",
+    "bundle": "node scripts/build-client.mjs",
+    "build": "npm run frames && npm run bundle"
+  },
+  "license": "MIT",
+  "engines": {
+    "node": ">=18"
+  }
+}
